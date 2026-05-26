@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Switzer";
+  src: url("/assets/fonts/switzer/Switzer-Variable.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+}
+
+:root {
+  background: #090d13;
+  color: #ffffff;
+  font-family: "Switzer", Inter, system-ui, sans-serif;
+}
+
+html {
+  background: #090d13;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+@layer components {
+  .app-dock {
+    background-image: linear-gradient(114deg, rgba(21, 21, 21, 0.4) 27.572%, rgba(35, 35, 35, 0.4) 98.066%);
+  }
+
+  .hero-gradient-overlay {
+    background:
+      linear-gradient(180deg, rgba(8, 12, 18, 0.48) 0%, rgba(8, 12, 18, 0.12) 42%, rgba(8, 12, 18, 0.58) 100%),
+      linear-gradient(90deg, rgba(5, 10, 17, 0.46) 0%, rgba(5, 10, 17, 0.04) 48%, rgba(8, 8, 12, 0.42) 100%);
+  }
+
+  .hero-media-layer,
+  .hero-canvas,
+  .hero-video,
+  .hero-poster {
+    will-change: transform;
+  }
+
+  .hero-radial-overlay {
+    background:
+      radial-gradient(circle at 50% 56%, rgba(49, 49, 58, 0.06) 0%, rgba(45, 47, 50, 0.66) 100%),
+      radial-gradient(circle at 50% 18%, rgba(164, 198, 255, 0.12) 0%, rgba(9, 13, 19, 0) 38%);
+  }
+
+  .song-scene-title {
+    color: transparent;
+    background-image:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.5) 100%),
+      linear-gradient(90deg, rgb(232, 118, 188) 0%, rgb(196, 63, 244) 26.923%, rgb(89, 123, 246) 53.846%, rgb(162, 218, 213) 99.038%);
+    background-clip: text;
+    -webkit-background-clip: text;
+  }
+}
