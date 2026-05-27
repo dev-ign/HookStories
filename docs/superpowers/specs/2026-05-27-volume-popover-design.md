@@ -23,6 +23,8 @@ opens a compact popover containing a vertical volume slider.
   glass dock styling.
 - The slider track runs vertically, with louder volume at the top and muted
   volume at the bottom.
+- Neither the song progress slider nor the volume slider displays a circular
+  thumb; their filled and unfilled tracks continue to show current values.
 
 ## Components And State
 
@@ -47,4 +49,5 @@ opens a compact popover containing a vertical volume slider.
   dismissal/focus restoration.
 - Run the existing automated checks relevant to the changed dock controls.
 - Verify the rendered dock in a browser to confirm the popover position,
-  vertical direction, and appearance at representative viewport widths.
+  vertical direction, thumb-free track appearance, and layout at
+  representative viewport widths.
