@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "storyVideo": {
+      "assetName": "lalostory.mp4",
+      "sha256": "e560c3c9e2d77d6ef21bd7c4b0efbc44f79584a218f441fec7e7b18e7c75a706"
+    },
+    "masterAudio": {
+      "assetName": "Lalo Master 4.wav",
+      "sha256": "953aad53a0d5c1548cf3e8a4ffe159049e96ffd175ef8bcdcd580ad0323b77c9"
+    }
+  },
+  "outputs": {
+    "storyMp4": {
+      "url": "/assets/video/lalo-story.mp4",
+      "bytes": 34178742,
+      "sha256": "e560c3c9e2d77d6ef21bd7c4b0efbc44f79584a218f441fec7e7b18e7c75a706",
+      "mode": "byte-for-byte-copy"
+    },
+    "storyWebm": {
+      "url": "/assets/video/lalo-story.webm",
+      "bytes": 17763438
+    },
+    "storyPoster": {
+      "url": "/assets/video/lalo-story-poster.jpg",
+      "bytes": 145026
+    },
+    "laloMasterMp3": {
+      "url": "/assets/audio/lalo-master-4.mp3",
+      "bytes": 6014476
+    },
+    "storyFrames": {
+      "directoryUrl": "/assets/frames/lalo-story",
+      "frameUrlPattern": "/assets/frames/lalo-story/frame-%04d.webp",
+      "count": 1078,
+      "fps": 24,
+      "totalBytes": 92798218
+    }
+  },
+  "encoding": {
+    "storyWebm": {
+      "codec": "libvpx-vp9",
+      "audio": false,
+      "pixelFormat": "yuv420p",
+      "crf": 30,
+      "bitrate": 0,
+      "deadline": "good",
+      "cpuUsed": 2,
+      "rowMt": true,
+      "tileColumns": 2
+    },
+    "storyFrames": {
+      "codec": "cwebp",
+      "quality": 80,
+      "method": 6,
+      "sharpYuv": true
+    },
+    "laloMasterMp3": {
+      "codec": "libmp3lame",
+      "bitrate": "320k"
+    }
+  },
+  "encoders": {
+    "ffmpeg": "ffmpeg version 8.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "cwebp": "1.4.0\nlibsharpyuv: 0.4.0"
+  }
+}

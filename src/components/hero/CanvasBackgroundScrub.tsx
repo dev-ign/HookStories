@@ -3,6 +3,7 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
+import { createFrameTimeline } from "./frameTimeline";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,8 +19,6 @@ const DESKTOP_PRELOAD_RADIUS = 10;
 const MOBILE_PRELOAD_RADIUS = 5;
 const DESKTOP_INITIAL_PRELOAD_COUNT = 24;
 const MOBILE_INITIAL_PRELOAD_COUNT = 12;
-const HERO_EXIT_END = 0.16;
-const STORY_SCRUB_DURATION = 1 - HERO_EXIT_END;
 const AMANECIENDO_HANDOFF_FRAME = 336;
 const BE_CAREFUL_HANDOFF_FRAME = 696;
 const CAPTION_ENTER_DURATION = 0.2;
@@ -96,12 +95,14 @@ export function CanvasBackgroundScrub({
     const initialPreloadCount = isMobile ? MOBILE_INITIAL_PRELOAD_COUNT : DESKTOP_INITIAL_PRELOAD_COUNT;
     const duration = frameCount / frameRate;
     const pixelsPerSecond = isMobile ? MOBILE_SCROLL_PIXELS_PER_SECOND : SCROLL_PIXELS_PER_SECOND;
-    const scrollDistance = Math.max(MIN_SCROLL_DISTANCE, Math.round(duration * pixelsPerSecond));
-    const amaneciendoHandoffPosition =
-      HERO_EXIT_END + STORY_SCRUB_DURATION * (AMANECIENDO_HANDOFF_FRAME / (frameCount - 1));
-    const beCarefulHandoffPosition =
-      HERO_EXIT_END + STORY_SCRUB_DURATION * (BE_CAREFUL_HANDOFF_FRAME / (frameCount - 1));
-    const firstCaptionExitPosition = HERO_EXIT_END + CAPTION_ENTER_DURATION;
+    const legacyScrollDistance = Math.max(MIN_SCROLL_DISTANCE, Math.round(duration * pixelsPerSecond));
+    const frameTimeline = createFrameTimeline(frameCount, legacyScrollDistance);
+    const scrollDistance = frameTimeline.scrollDistance;
+    const heroExitEnd = frameTimeline.heroExitEnd;
+    const timelineDuration = heroExitEnd + frameTimeline.storyDuration;
+    const amaneciendoHandoffPosition = frameTimeline.progressAtFrame(AMANECIENDO_HANDOFF_FRAME);
+    const beCarefulHandoffPosition = frameTimeline.progressAtFrame(BE_CAREFUL_HANDOFF_FRAME);
+    const firstCaptionExitPosition = heroExitEnd + CAPTION_ENTER_DURATION;
     const firstCaptionExitDuration = amaneciendoHandoffPosition - firstCaptionExitPosition;
     const secondCaptionExitPosition = amaneciendoHandoffPosition + CAPTION_ENTER_DURATION;
     const secondCaptionExitDuration =
@@ -276,28 +277,28 @@ export function CanvasBackgroundScrub({
         .fromTo(
           ".hero-title",
           { autoAlpha: 1, y: 0 },
-          { autoAlpha: 0, y: -96, duration: HERO_EXIT_END, immediateRender: false, overwrite: "auto" },
+          { autoAlpha: 0, y: -96, duration: heroExitEnd, immediateRender: false, overwrite: "auto" },
           "heroExit",
         )
         .fromTo(
           ".hero-scroll-prompt",
           { autoAlpha: 1, y: 0 },
-          { autoAlpha: 0, y: -72, duration: HERO_EXIT_END, immediateRender: false, overwrite: "auto" },
+          { autoAlpha: 0, y: -72, duration: heroExitEnd, immediateRender: false, overwrite: "auto" },
           "heroExit",
         )
-        .addLabel("storyScrub", HERO_EXIT_END)
+        .addLabel("storyScrub", heroExitEnd)
         .addLabel("firstCaptionExit", firstCaptionExitPosition)
         .addLabel("secondCaptionEnter", amaneciendoHandoffPosition)
         .addLabel("secondCaptionExit", secondCaptionExitPosition)
         .addLabel("thirdCaptionEnter", beCarefulHandoffPosition)
         .to(progress, {
           value: 1,
-          duration: STORY_SCRUB_DURATION,
+          duration: timelineDuration,
           ease: "none",
           onUpdate: () => {
-            targetFrame.value = progress.value * (frameCount - 1);
+            targetFrame.value = frameTimeline.frameAtProgress(progress.value);
           },
-        }, "storyScrub")
+        }, 0)
         .to(".hero-media-layer", { scale: 1.066, duration: 0.58 }, "storyScrub+=0.2")
         .fromTo(
           ".song-scene-title--estoy",

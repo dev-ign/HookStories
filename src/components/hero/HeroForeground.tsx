@@ -23,7 +23,7 @@ export function HeroForeground() {
         Amaneciendo With Your Love
       </p>
       <p className="song-scene-title song-scene-title--be-careful absolute top-[14.8vh] max-w-[calc(100vw-2rem)] text-center text-[clamp(2.4rem,5.4vw,4.25rem)] font-bold leading-tight tracking-[0.04em]">
-        Be Careful With Your Love
+        Como Si Fuera De Vidrio<br/>Be Careful With Your Love
       </p>
     </div>
   );

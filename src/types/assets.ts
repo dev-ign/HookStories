@@ -7,6 +7,10 @@ export const videoAssets = {
   storyFrameRate: 24,
 } as const;
 
+export const audioAssets = {
+  laloMaster: "/assets/audio/lalo-master-4.mp3",
+} as const;
+
 export const brandAssets = {
   laloHeaderText: "/assets/brand/lalo-header-text.svg",
 } as const;
