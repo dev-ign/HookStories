@@ -36,6 +36,155 @@ button {
     background-image: linear-gradient(114deg, rgba(21, 21, 21, 0.4) 27.572%, rgba(35, 35, 35, 0.4) 98.066%);
   }
 
+  .app-dock__range {
+    display: flex;
+    min-width: 0;
+  }
+
+  .app-dock__range--seek {
+    flex: 1 1 auto;
+  }
+
+  .app-dock__range--volume {
+    height: 7.5rem;
+    width: 1.375rem;
+  }
+
+  .app-dock__volume-button {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 0;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.7);
+    background: transparent;
+    cursor: pointer;
+    transition: color 180ms ease, background-color 180ms ease;
+  }
+
+  .app-dock__volume-button:hover,
+  .app-dock__volume-button[aria-expanded="true"] {
+    color: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .app-dock__volume-button:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.72);
+    outline-offset: 1px;
+  }
+
+  .app-dock__volume-popover {
+    position: absolute;
+    bottom: calc(100% + 0.65rem);
+    left: 50%;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    padding: 0.75rem 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 999px;
+    background: linear-gradient(150deg, rgba(42, 46, 53, 0.8), rgba(14, 17, 23, 0.72));
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.34);
+    backdrop-filter: blur(18px);
+    transform: translateX(-50%);
+  }
+
+  .app-dock__range-input {
+    min-width: 0;
+    width: 100%;
+    height: 1.375rem;
+    margin: 0;
+    cursor: pointer;
+    appearance: none;
+    background: transparent;
+  }
+
+  .app-dock__range--volume .app-dock__range-input {
+    width: 1.375rem;
+    height: 7.5rem;
+    direction: rtl;
+    writing-mode: vertical-lr;
+  }
+
+  .app-dock__range-input::-webkit-slider-runnable-track {
+    height: 1.375rem;
+    border-radius: 999px;
+    background:
+      linear-gradient(90deg, #d6dadd 0%, #8b9198 var(--dock-range-progress), rgba(255, 255, 255, 0.2) var(--dock-range-progress), rgba(255, 255, 255, 0.2) 100%);
+    box-shadow: 1px 2px 14px rgba(0, 0, 0, 0.25);
+  }
+
+  .app-dock__range-input::-moz-range-track {
+    height: 1.375rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 1px 2px 14px rgba(0, 0, 0, 0.25);
+  }
+
+  .app-dock__range-input::-moz-range-progress {
+    height: 1.375rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #d6dadd, #8b9198);
+  }
+
+  .app-dock__range--volume .app-dock__range-input::-webkit-slider-runnable-track {
+    width: 1.375rem;
+    height: 7.5rem;
+    background:
+      linear-gradient(0deg, #d6dadd 0%, #8b9198 var(--dock-range-progress), rgba(255, 255, 255, 0.2) var(--dock-range-progress), rgba(255, 255, 255, 0.2) 100%);
+  }
+
+  .app-dock__range--volume .app-dock__range-input::-moz-range-track {
+    width: 1.375rem;
+    height: 7.5rem;
+  }
+
+  .app-dock__range--volume .app-dock__range-input::-moz-range-progress {
+    width: 1.375rem;
+    background: linear-gradient(0deg, #d6dadd, #8b9198);
+  }
+
+  .app-dock__range-input::-webkit-slider-thumb {
+    width: 0;
+    height: 0;
+    margin-top: 0.6875rem;
+    appearance: none;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .app-dock__range--volume .app-dock__range-input::-webkit-slider-thumb {
+    margin-top: 0;
+  }
+
+  .app-dock__range-input::-moz-range-thumb {
+    width: 0;
+    height: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .app-dock__range-input:focus-visible {
+    outline: none;
+  }
+
+  .app-dock__range-input:focus-visible::-webkit-slider-runnable-track {
+    outline: 2px solid rgba(255, 255, 255, 0.72);
+    outline-offset: 2px;
+  }
+
+  .app-dock__range-input:focus-visible::-moz-range-track {
+    outline: 2px solid rgba(255, 255, 255, 0.72);
+    outline-offset: 2px;
+  }
+
+  .app-dock__range-input:disabled {
+    cursor: wait;
+    opacity: 0.42;
+  }
+
   .hero-gradient-overlay {
     background:
       linear-gradient(180deg, rgba(8, 12, 18, 0.48) 0%, rgba(8, 12, 18, 0.12) 42%, rgba(8, 12, 18, 0.58) 100%),
